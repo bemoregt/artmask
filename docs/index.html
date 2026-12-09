@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArtMask — 명화에 내 얼굴을 끼워 넣는 macOS 앱</title>
+<meta name="description" content="유명 명화 속 입·눈·코를 실시간 카메라 얼굴로 자동 정렬·합성하는 아주 작은 macOS 앱.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #161a22;
+    --panel-2: #1c212b;
+    --border: #2b3244;
+    --text: #f1f3f7;
+    --text-dim: #adb6c5;
+    --accent: #c9932f;
+    --accent-soft: #e8bf6e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.7;
+  }
+  h1, h2 { font-family: "IBM Plex Sans KR", -apple-system, sans-serif; text-wrap: balance; }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    padding: 88px 0 56px;
+    text-align: center;
+  }
+  .icon {
+    width: 96px; height: 96px;
+    border-radius: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 32px rgba(201,147,47,0.35);
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 700;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+  }
+  .tagline {
+    color: var(--text-dim);
+    font-size: 1.15rem;
+    max-width: 560px;
+    margin: 0 auto 36px;
+  }
+
+  .install {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 10px 14px 20px;
+    max-width: 100%;
+  }
+  .install code {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 0.98rem;
+    color: var(--accent-soft);
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+  .install button {
+    flex-shrink: 0;
+    background: var(--accent);
+    color: #15110a;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .install button:hover { background: #dba845; }
+  .install-row { display: flex; justify-content: center; margin-bottom: 14px; }
+  .alt-install {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+  .alt-install code { color: var(--text-dim); }
+
+  .run-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .shot {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+    margin: 48px 0 64px;
+    display: block;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 64px;
+  }
+  .feature {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+  }
+  .feature h2 {
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+  }
+  .feature p {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    margin: 0;
+  }
+
+  .formula {
+    background: var(--panel-2);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 64px;
+  }
+  .formula h2 { font-size: 1.1rem; margin: 0 0 10px; }
+  .formula p { color: var(--text-dim); margin: 0 0 8px; font-size: 0.95rem; }
+  .formula code {
+    font-family: "SF Mono", Menlo, monospace;
+    color: var(--accent-soft);
+    background: rgba(255,255,255,0.06);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    padding: 32px 0 72px;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--accent-soft); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    .features { grid-template-columns: 1fr; }
+    .install { flex-direction: column; align-items: stretch; }
+    .install code { white-space: normal; word-break: break-all; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img class="icon" src="assets/icon.png" alt="ArtMask 아이콘 — 모나리자 얼굴 클로즈업">
+      <h1>ArtMask</h1>
+      <p class="tagline">유명 명화 속 입·눈·코를 내 카메라 얼굴로 실시간 자동 합성하는 아주 작은 macOS 장난 앱</p>
+
+      <div class="install-row">
+        <div class="install">
+          <code id="install-cmd">brew install --cask bemoregt/tap/artmask</code>
+          <button onclick="copyInstall('install-cmd', this)">복사</button>
+        </div>
+      </div>
+      <div class="run-row">
+        <div class="install">
+          <code id="run-cmd">open -a ArtMask</code>
+          <button onclick="copyInstall('run-cmd', this)">복사</button>
+        </div>
+      </div>
+      <p class="alt-install" style="margin-top:14px">Apple Silicon / Intel 모두 지원하는 유니버설 바이너리입니다.</p>
+    </header>
+
+    <img class="shot" src="assets/screenshot.jpg" alt="ArtMask 앱 스크린샷 — 왼쪽 명화 갤러리와 모드 선택, 오른쪽 모나리자 확대 화면">
+
+    <section class="features">
+      <div class="feature">
+        <h2>🪞 완전 자동 정렬</h2>
+        <p>카메라로 얼굴을 비추기만 하면 양쪽 동공 위치를 기준으로 각도·크기·위치가 자동으로 맞춰집니다. 직접 맞출 필요가 없습니다.</p>
+      </div>
+      <div class="feature">
+        <h2>👄 👁️ 👃 3가지 모드</h2>
+        <p>입 / 눈 / 코 중 바꿀 부위를 고르고, 영역 크기와 오버레이 알파(투명도)를 각각 따로 조절할 수 있습니다.</p>
+      </div>
+      <div class="feature">
+        <h2>🎨 명화 14점 내장</h2>
+        <p>모나리자, 진주 귀걸이를 한 소녀, 절규 등 저작권 만료된 명화 14점이 기본 포함되어 있고, 원하는 이미지를 직접 드래그해서 쓸 수도 있습니다.</p>
+      </div>
+      <div class="feature">
+        <h2>🔒 완전 로컬 처리</h2>
+        <p>카메라 영상은 네트워크로 전송되지 않고 기기 안에서만 처리됩니다. 합성 장면은 원할 때 파일로 저장할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <div class="formula">
+      <h2>어떻게 자연스럽게 섞이나요</h2>
+      <p>명화 쪽은 Vision 얼굴 인식으로 실제 눈·코·턱선 윤곽을 그대로 따서 구멍 모양으로 쓰고, 가장자리를 블러로 페더링해 경계가 티 나지 않게 합니다.</p>
+      <p>피부톤은 명화 주변 피부색과 카메라 얼굴색의 평균을 비교해 자동으로 보정하고, 사용자가 켠 카메라 영상만 그 구멍 자리에 실시간으로 비칩니다.</p>
+    </div>
+
+    <footer>
+      <p><a href="https://github.com/bemoregt/artmask">GitHub 저장소</a> · MIT License</p>
+    </footer>
+  </div>
+
+  <script>
+    function copyInstall(codeId, btn) {
+      const text = document.getElementById(codeId).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = '복사됨!';
+        setTimeout(() => { btn.textContent = original; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
